@@ -31,14 +31,14 @@ jobs:
       - name: Run Mode A (Push to Drive)
         if: github.event_name == 'push'
         env:
-          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_OAUTH_TOKEN_JSON: ${{ secrets.GDRIVE_OAUTH_TOKEN_JSON }}
           GDRIVE_ALBUMS_FOLDER_ID: ${{ secrets.GDRIVE_ALBUMS_FOLDER_ID }}
         run: python scripts/sync_drive.py --direction push
 
       - name: Run Mode B (Pull from Drive)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
-          GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
+          GDRIVE_OAUTH_TOKEN_JSON: ${{ secrets.GDRIVE_OAUTH_TOKEN_JSON }}
           GDRIVE_ALBUMS_FOLDER_ID: ${{ secrets.GDRIVE_ALBUMS_FOLDER_ID }}
         run: python scripts/sync_drive.py --direction pull
 

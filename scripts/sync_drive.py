@@ -11,7 +11,8 @@ import sys
 from pathlib import Path
 from typing import Dict, Any, List
 
-from google.oauth2 import service_account
+from google.auth.transport.requests import Request
+from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
 
@@ -23,26 +24,46 @@ SCOPES = [
 SYNC_STATE_FILE = Path(".sync_state.json")
 EXCLUDE_DIRS = {'.git', '.github', 'scripts', '.venv', 'visualizer_exports', 'visualizer_exports_test', 'visualizer_exports_test2', '__pycache__'}
 
-def get_credentials():
-    raw = os.environ.get("GDRIVE_SERVICE_ACCOUNT_JSON")
-    if not raw:
-        raise ValueError("GDRIVE_SERVICE_ACCOUNT_JSON environment variable is not set.")
-    
-    if os.path.isfile(raw):
-        return service_account.Credentials.from_service_account_file(raw, scopes=SCOPES)
-    
-    try:
-        data = json.loads(raw)
-        return service_account.Credentials.from_service_account_info(data, scopes=SCOPES)
-    except json.JSONDecodeError:
-        pass
-    
-    try:
-        decoded = base64.b64decode(raw).decode('utf-8')
-        data = json.loads(decoded)
-        return service_account.Credentials.from_service_account_info(data, scopes=SCOPES)
-    except Exception as e:
-        raise ValueError(f"Failed to parse GDRIVE_SERVICE_ACCOUNT_JSON: {e}")
+def get_credentials() -> Credentials:
+    raw = os.environ.get("GDRIVE_OAUTH_TOKEN_JSON")
+    token_data = None
+    token_file_path = None
+
+    if raw:
+        if os.path.isfile(raw):
+            token_file_path = raw
+            with open(raw, "r", encoding="utf-8") as f:
+                token_data = json.load(f)
+        else:
+            try:
+                token_data = json.loads(raw)
+            except json.JSONDecodeError:
+                try:
+                    decoded = base64.b64decode(raw).decode('utf-8')
+                    token_data = json.loads(decoded)
+                except Exception as e:
+                    raise ValueError(f"Failed to parse GDRIVE_OAUTH_TOKEN_JSON: {e}")
+    elif Path("token.json").exists():
+        token_file_path = "token.json"
+        with open("token.json", "r", encoding="utf-8") as f:
+            token_data = json.load(f)
+    else:
+        raise ValueError("Neither GDRIVE_OAUTH_TOKEN_JSON environment variable nor token.json file was found.")
+
+    creds = Credentials.from_authorized_user_info(token_data, scopes=SCOPES)
+    if not creds.valid:
+        if creds.expired and creds.refresh_token:
+            print("OAuth token expired, refreshing...")
+            creds.refresh(Request())
+            save_path = token_file_path if token_file_path else ("token.json" if Path("token.json").exists() else None)
+            if save_path:
+                with open(save_path, "w", encoding="utf-8") as f:
+                    f.write(creds.to_json())
+                print(f"Updated refreshed token in {save_path}")
+        else:
+            raise ValueError("Credentials are not valid and cannot be refreshed.")
+
+    return creds
 
 def load_sync_state() -> Dict[str, Any]:
     if SYNC_STATE_FILE.exists():
