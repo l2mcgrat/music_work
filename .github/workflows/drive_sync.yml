@@ -8,6 +8,10 @@ on:
     - cron: '*/30 * * * *'
   workflow_dispatch:
 
+concurrency:
+  group: drive-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -53,6 +57,7 @@ jobs:
             else
               git commit -m "chore: pull updates from drive [skip ci]"
             fi
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."
