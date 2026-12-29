@@ -57,7 +57,20 @@ jobs:
             else
               git commit -m "chore: pull updates from drive [skip ci]"
             fi
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              CONFLICTS=$(git diff --name-only --diff-filter=U)
+              if [ "$CONFLICTS" = ".sync_state.json" ]; then
+                echo "Auto-resolving .sync_state.json conflict (keeping current sync state)"
+                git checkout --theirs -- .sync_state.json
+                git add .sync_state.json
+                GIT_EDITOR=true git rebase --continue
+              else
+                echo "Unresolved conflict in files other than .sync_state.json:"
+                echo "$CONFLICTS"
+                git rebase --abort
+                exit 1
+              fi
+            fi
             git push
           else
             echo "No changes to commit."

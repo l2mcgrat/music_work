@@ -14,7 +14,7 @@ from typing import Dict, Any, List
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
-from googleapiclient.http import MediaIoBaseUpload, MediaIoBaseDownload
+from googleapiclient.http import MediaFileUpload, MediaIoBaseUpload, MediaIoBaseDownload
 
 SCOPES = [
     'https://www.googleapis.com/auth/drive',
@@ -22,7 +22,7 @@ SCOPES = [
 ]
 
 SYNC_STATE_FILE = Path(".sync_state.json")
-EXCLUDE_DIRS = {'.git', '.github', 'scripts', '.venv', 'visualizer_exports', 'visualizer_exports_test', 'visualizer_exports_test2', '__pycache__'}
+EXCLUDE_DIRS = {'.git', '.github', '.vscode', 'scripts', '.venv', 'visualizer_exports', 'visualizer_exports_test', 'visualizer_exports_test2', '__pycache__'}
 
 def get_credentials() -> Credentials:
     raw = os.environ.get("GDRIVE_OAUTH_TOKEN_JSON")
@@ -83,6 +83,9 @@ def sha256_text(text: str) -> str:
 
 def count_non_empty_lines(text: str) -> int:
     return sum(1 for line in text.splitlines() if line.strip())
+
+def count_words(text: str) -> int:
+    return len(text.split())
 
 def get_repo_albums() -> List[Path]:
     root = Path(".")
@@ -187,8 +190,20 @@ class DriveSync:
 
     def list_files_in_folder(self, folder_id: str) -> List[Dict]:
         q = f"'{folder_id}' in parents and trashed = false"
-        res = self.drive_service.files().list(q=q, fields="files(id, name, mimeType, modifiedTime, size, md5Checksum)").execute()
-        return res.get('files', [])
+        all_files: List[Dict] = []
+        page_token = None
+        while True:
+            res = self.drive_service.files().list(
+                q=q,
+                pageSize=1000,
+                pageToken=page_token,
+                fields="nextPageToken, files(id, name, mimeType, modifiedTime, size, md5Checksum)"
+            ).execute()
+            all_files.extend(res.get('files', []))
+            page_token = res.get('nextPageToken')
+            if not page_token:
+                break
+        return all_files
 
     def download_doc_text(self, file_id: str) -> str:
         request = self.drive_service.files().export(fileId=file_id, mimeType='text/plain')
@@ -230,6 +245,7 @@ class DriveSync:
                     
                 local_hash = sha256_text(local_text)
                 local_lines = count_non_empty_lines(local_text)
+                local_words = count_words(local_text)
                 
                 # Match in drive
                 doc_file = next((f for f in drive_files if f['name'] in (local_file.stem, local_file.name) and f['mimeType'] == 'application/vnd.google-apps.document'), None)
@@ -246,14 +262,17 @@ class DriveSync:
                         "drive_modified_time": created.get('modifiedTime', ''),
                         "drive_hash": local_hash,
                         "drive_non_empty_lines": local_lines,
+                        "drive_words": local_words,
                         "local_hash": local_hash,
-                        "local_non_empty_lines": local_lines
+                        "local_non_empty_lines": local_lines,
+                        "local_words": local_words
                     }
                     continue
                 
                 drive_text = self.download_doc_text(doc_file['id'])
                 drive_hash = sha256_text(drive_text)
                 drive_lines = count_non_empty_lines(drive_text)
+                drive_words = count_words(drive_text)
                 
                 if prev_state:
                     github_changed = (local_hash != prev_state.get("local_hash"))
@@ -269,30 +288,20 @@ class DriveSync:
                         "drive_modified_time": doc_file.get('modifiedTime', ''),
                         "drive_hash": drive_hash,
                         "drive_non_empty_lines": drive_lines,
+                        "drive_words": drive_words,
                         "local_hash": local_hash,
-                        "local_non_empty_lines": local_lines
+                        "local_non_empty_lines": local_lines,
+                        "local_words": local_words
                     }
                     continue
                     
-                if github_changed and not drive_changed:
-                    print(f"Updating Drive doc for {rel_path} (Only GitHub changed)")
-                    self.write_doc_text(doc_file['id'], local_text)
-                    updated_file = self.drive_service.files().get(fileId=doc_file['id'], fields='modifiedTime').execute()
-                    self.state["files"][rel_path] = {
-                        "drive_file_id": doc_file['id'],
-                        "drive_modified_time": updated_file.get('modifiedTime', ''),
-                        "drive_hash": local_hash,
-                        "drive_non_empty_lines": local_lines,
-                        "local_hash": local_hash,
-                        "local_non_empty_lines": local_lines
-                    }
-                elif github_changed and drive_changed and local_hash != drive_hash:
-                    # Conflict resolution
-                    if local_lines >= drive_lines + 2:
-                        print(f"Conflict on {rel_path}: GitHub ({local_lines}) >= Drive ({drive_lines}) + 2. GitHub wins.")
-                        conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
-                        with open(conflict_path, "w", encoding="utf-8") as f:
-                            f.write(drive_text)
+                if local_hash != drive_hash:
+                    if local_words > drive_words:
+                        print(f"Updating Drive doc for {rel_path}: GitHub ({local_words} words) > Drive ({drive_words} words). GitHub wins.")
+                        if github_changed and drive_changed:
+                            conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
+                            with open(conflict_path, "w", encoding="utf-8") as f:
+                                f.write(drive_text)
                         self.write_doc_text(doc_file['id'], local_text)
                         updated_file = self.drive_service.files().get(fileId=doc_file['id'], fields='modifiedTime').execute()
                         self.state["files"][rel_path] = {
@@ -300,14 +309,17 @@ class DriveSync:
                             "drive_modified_time": updated_file.get('modifiedTime', ''),
                             "drive_hash": local_hash,
                             "drive_non_empty_lines": local_lines,
+                            "drive_words": local_words,
                             "local_hash": local_hash,
-                            "local_non_empty_lines": local_lines
+                            "local_non_empty_lines": local_lines,
+                            "local_words": local_words
                         }
-                    else:
-                        print(f"Conflict on {rel_path}: Drive wins. Saving GitHub version to _conflict.txt.")
-                        conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
-                        with open(conflict_path, "w", encoding="utf-8") as f:
-                            f.write(local_text)
+                    elif drive_words > local_words:
+                        print(f"Skipping push overwrite for {rel_path}: Drive ({drive_words} words) > GitHub ({local_words} words). Drive wins.")
+                        if github_changed and drive_changed:
+                            conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
+                            with open(conflict_path, "w", encoding="utf-8") as f:
+                                f.write(local_text)
                         with open(local_file, "w", encoding="utf-8") as f:
                             f.write(drive_text)
                         self.state["files"][rel_path] = {
@@ -315,13 +327,101 @@ class DriveSync:
                             "drive_modified_time": doc_file.get('modifiedTime', ''),
                             "drive_hash": drive_hash,
                             "drive_non_empty_lines": drive_lines,
+                            "drive_words": drive_words,
                             "local_hash": drive_hash,
-                            "local_non_empty_lines": drive_lines
+                            "local_non_empty_lines": drive_lines,
+                            "local_words": drive_words
                         }
+                    else:
+                        # Equal word count: update Drive only if GitHub alone changed; preserve local on dual conflict
+                        if github_changed and not drive_changed:
+                            print(f"Updating Drive doc for {rel_path} (equal word count: {local_words}; only GitHub changed)")
+                            self.write_doc_text(doc_file['id'], local_text)
+                            updated_file = self.drive_service.files().get(fileId=doc_file['id'], fields='modifiedTime').execute()
+                            self.state["files"][rel_path] = {
+                                "drive_file_id": doc_file['id'],
+                                "drive_modified_time": updated_file.get('modifiedTime', ''),
+                                "drive_hash": local_hash,
+                                "drive_non_empty_lines": local_lines,
+                                "drive_words": local_words,
+                                "local_hash": local_hash,
+                                "local_non_empty_lines": local_lines,
+                                "local_words": local_words
+                            }
+                        else:
+                            print(f"Conflict on {rel_path} (equal word count: {local_words}): preserving GitHub and saving Drive to _conflict.txt.")
+                            conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
+                            with open(conflict_path, "w", encoding="utf-8") as f:
+                                f.write(drive_text)
         
+        self.upload_initial_recordings(albums)
         self.update_pm_status()
         save_sync_state(self.state)
         print("Push complete.")
+
+    def upload_initial_recordings(self, albums: List[Path]):
+        print("Scanning Initial_Recordings for WAV uploads...")
+        drive_in_progress_id = None
+        in_progress_names = None
+
+        for album in albums:
+            initial_dir = album / "Initial_Recordings"
+            if not initial_dir.is_dir():
+                continue
+
+            wav_files = sorted(
+                p for p in initial_dir.iterdir()
+                if p.is_file() and p.suffix.lower() == ".wav" and not p.name.startswith("._")
+            )
+            if not wav_files:
+                continue
+
+            drive_album_id = self.get_drive_folder(album.name, self.folder_id)
+            drive_initial_id = self.get_drive_folder("Initial_Recordings", drive_album_id)
+            existing_names = {f['name'] for f in self.list_files_in_folder(drive_initial_id)}
+
+            for wav_file in wav_files:
+                if wav_file.name in existing_names:
+                    print(f"Skipping existing WAV in Drive: {album.name}/Initial_Recordings/{wav_file.name}")
+                    continue
+
+                print(f"Uploading WAV as binary audio/wav: {album.name}/Initial_Recordings/{wav_file.name}")
+                metadata = {
+                    'name': wav_file.name,
+                    'parents': [drive_initial_id]
+                }
+                media = MediaFileUpload(str(wav_file), mimetype='audio/wav', resumable=True)
+                created = self.drive_service.files().create(
+                    body=metadata,
+                    media_body=media,
+                    fields='id, name, modifiedTime, size, md5Checksum'
+                ).execute()
+                existing_names.add(wav_file.name)
+
+                rel_path = wav_file.as_posix()
+                self.state.setdefault("audio_files", {})[rel_path] = {
+                    "drive_file_id": created['id'],
+                    "drive_modified_time": created.get('modifiedTime', ''),
+                    "size": created.get('size', wav_file.stat().st_size),
+                    "md5": created.get('md5Checksum', ''),
+                    "last_synced_at": datetime.datetime.now(datetime.timezone.utc).isoformat()
+                }
+
+                # Mirror newly uploaded WAV to Albums/_In_Progress for Pixel DriveSync
+                if drive_in_progress_id is None:
+                    drive_in_progress_id = self.get_drive_folder("_In_Progress", self.folder_id)
+                    in_progress_names = {f['name'] for f in self.list_files_in_folder(drive_in_progress_id)}
+
+                if wav_file.name in in_progress_names:
+                    print(f"Skipping existing WAV in Albums/_In_Progress: {wav_file.name}")
+                else:
+                    print(f"Mirroring WAV to Albums/_In_Progress: {wav_file.name}")
+                    self.drive_service.files().copy(
+                        fileId=created['id'],
+                        body={'name': wav_file.name, 'parents': [drive_in_progress_id]},
+                        fields='id, name'
+                    ).execute()
+                    in_progress_names.add(wav_file.name)
 
     def sync_pull(self):
         print("Starting Mode B (Pull)")
@@ -350,6 +450,7 @@ class DriveSync:
                         drive_text = self.download_doc_text(f['id'])
                         drive_hash = sha256_text(drive_text)
                         drive_lines = count_non_empty_lines(drive_text)
+                        drive_words = count_words(drive_text)
                         
                         local_text = ""
                         if local_file.exists():
@@ -358,13 +459,26 @@ class DriveSync:
                         
                         local_hash = sha256_text(local_text) if local_text else ""
                         local_lines = count_non_empty_lines(local_text) if local_text else 0
+                        local_words = count_words(local_text) if local_text else 0
                         
                         prev_state = self.state["files"].get(rel_path)
                         if not prev_state or (drive_hash != prev_state.get("drive_hash")):
                             if local_hash == drive_hash:
                                 pass # In sync
-                            elif not prev_state or local_hash == prev_state.get("local_hash"):
-                                print(f"Pulling updated doc: {rel_path}")
+                            elif local_file.exists() and local_words > drive_words:
+                                print(f"Pull skipped for {rel_path}: GitHub ({local_words} words) > Drive ({drive_words} words). GitHub wins.")
+                                if prev_state and local_hash != prev_state.get("local_hash"):
+                                    conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
+                                    with open(conflict_path, "w", encoding="utf-8") as lf:
+                                        lf.write(drive_text)
+                            elif not prev_state or local_hash == prev_state.get("local_hash") or drive_words > local_words:
+                                if prev_state and local_hash != prev_state.get("local_hash") and local_text:
+                                    print(f"Pull conflict {rel_path}: Drive ({drive_words} words) > GitHub ({local_words} words). Saving GitHub version to _conflict.")
+                                    conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
+                                    with open(conflict_path, "w", encoding="utf-8") as lf:
+                                        lf.write(local_text)
+                                else:
+                                    print(f"Pulling updated doc: {rel_path} (Drive: {drive_words} words, GitHub: {local_words} words)")
                                 with open(local_file, "w", encoding="utf-8") as lf:
                                     lf.write(drive_text)
                                 self.state["files"][rel_path] = {
@@ -372,31 +486,17 @@ class DriveSync:
                                     "drive_modified_time": f.get('modifiedTime', ''),
                                     "drive_hash": drive_hash,
                                     "drive_non_empty_lines": drive_lines,
+                                    "drive_words": drive_words,
                                     "local_hash": drive_hash,
-                                    "local_non_empty_lines": drive_lines
+                                    "local_non_empty_lines": drive_lines,
+                                    "local_words": drive_words
                                 }
                             else:
-                                # Both changed conflict on pull
-                                if local_lines >= drive_lines + 2:
-                                    print(f"Pull conflict {rel_path}: GitHub wins. Saving Drive version to _conflict.")
-                                    conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
-                                    with open(conflict_path, "w", encoding="utf-8") as lf:
-                                        lf.write(drive_text)
-                                else:
-                                    print(f"Pull conflict {rel_path}: Drive wins. Updating local and saving GitHub version to _conflict.")
-                                    conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
-                                    with open(conflict_path, "w", encoding="utf-8") as lf:
-                                        lf.write(local_text)
-                                    with open(local_file, "w", encoding="utf-8") as lf:
-                                        lf.write(drive_text)
-                                    self.state["files"][rel_path] = {
-                                        "drive_file_id": f['id'],
-                                        "drive_modified_time": f.get('modifiedTime', ''),
-                                        "drive_hash": drive_hash,
-                                        "drive_non_empty_lines": drive_lines,
-                                        "local_hash": drive_hash,
-                                        "local_non_empty_lines": drive_lines
-                                    }
+                                # Equal word count and both changed: preserve GitHub and save Drive version to _conflict.txt
+                                print(f"Pull conflict {rel_path} (equal word count: {local_words}): preserving GitHub and saving Drive version to _conflict.")
+                                conflict_path = local_file.with_name(f"{local_file.stem}_conflict.txt")
+                                with open(conflict_path, "w", encoding="utf-8") as lf:
+                                    lf.write(drive_text)
                                     
                     elif f['name'].endswith('.mp3') or f['name'].endswith('.wav'):
                         # Audio file
