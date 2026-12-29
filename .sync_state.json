@@ -1,0 +1,641 @@
+{
+  "version": 1,
+  "files": {
+    "Homewood/Satisfaction.txt": {
+      "drive_file_id": "18YdCoKIk73nFnN5NjdHcN8bpMbZYx_S-2XegFpBjbIk",
+      "drive_modified_time": "2026-05-30T12:36:36.574Z",
+      "drive_hash": "33b42e83252dacbcc8f154bb7897928e285e5372426adf54d0a5b81ecf7ea7fa",
+      "drive_non_empty_lines": 41,
+      "local_hash": "33b42e83252dacbcc8f154bb7897928e285e5372426adf54d0a5b81ecf7ea7fa",
+      "local_non_empty_lines": 41
+    },
+    "Homewood/Intro_to_Homewood.txt": {
+      "drive_file_id": "14GWclAPweIcZI7nEFt39DDaovgx6PgowIYZTusF-O64",
+      "drive_modified_time": "2026-05-30T12:35:08.386Z",
+      "drive_hash": "50d64843fe91ae0a030428008e5261b6728da4bcf3fa6c0fd161e3640482d1bb",
+      "drive_non_empty_lines": 45,
+      "local_hash": "50d64843fe91ae0a030428008e5261b6728da4bcf3fa6c0fd161e3640482d1bb",
+      "local_non_empty_lines": 45
+    },
+    "Homewood/200_Clicks.txt": {
+      "drive_file_id": "1wxoXIp9znTvhzSnuiNk_XZ1zqEFxZ7UyUhyq5juyzU0",
+      "drive_modified_time": "2026-05-30T11:50:23.522Z",
+      "drive_hash": "e8cb016dc8844f969288d227c8bcba39935382c4d05b49c2bce8a8fe2ef5e6ac",
+      "drive_non_empty_lines": 61,
+      "local_hash": "e8cb016dc8844f969288d227c8bcba39935382c4d05b49c2bce8a8fe2ef5e6ac",
+      "local_non_empty_lines": 61
+    },
+    "Homewood/Last Day Freestyle.txt": {
+      "drive_file_id": "1-Ji00kfDxNXOWldTR7L2b84ElydM1dodfGed3cN2GQs",
+      "drive_modified_time": "2025-12-06T07:46:49.862Z",
+      "drive_hash": "f43bd1ab4153d848dc0adcafe68209bd5f565fe8c5c4ed442016463ac8a2fbc5",
+      "drive_non_empty_lines": 36,
+      "local_hash": "f43bd1ab4153d848dc0adcafe68209bd5f565fe8c5c4ed442016463ac8a2fbc5",
+      "local_non_empty_lines": 36
+    },
+    "Homewood/Outside Pt.1.txt": {
+      "drive_file_id": "12aFvpMsPDNlq0LAVReQ89QGbwkwzLKOofzeoJaXAqyU",
+      "drive_modified_time": "2025-12-05T00:26:53.932Z",
+      "drive_hash": "9b8b009a508adae9d35a2afb87d3babc3007cbead76c6ff2eaa25e6e889d7a85",
+      "drive_non_empty_lines": 37,
+      "local_hash": "9b8b009a508adae9d35a2afb87d3babc3007cbead76c6ff2eaa25e6e889d7a85",
+      "local_non_empty_lines": 37
+    },
+    "Homewood/Week 8 Freestyle.txt": {
+      "drive_file_id": "1MyLdSZm01AROCHaYSBC5AwoobP2ANE-QqeKp8UjES1w",
+      "drive_modified_time": "2025-12-02T20:21:58.488Z",
+      "drive_hash": "743e3b8b42b171114e18f49ab2af26be9e1366e77c6ccacd78bfea80acc9ff47",
+      "drive_non_empty_lines": 29,
+      "local_hash": "743e3b8b42b171114e18f49ab2af26be9e1366e77c6ccacd78bfea80acc9ff47",
+      "local_non_empty_lines": 29
+    },
+    "Made_in_Abyss/Strain of the Abyss.txt": {
+      "drive_file_id": "1tsPFEf-XW6EOJTVtwOFw24XDQ06xGcSoOFEbwOque5U",
+      "drive_modified_time": "2026-12-29T05:02:32.151Z",
+      "drive_hash": "f970e4453ccec27a92b8a3b9769f23b48ae3e6ec5127b7acc193b49a52a2e19f",
+      "drive_non_empty_lines": 51,
+      "local_hash": "f970e4453ccec27a92b8a3b9769f23b48ae3e6ec5127b7acc193b49a52a2e19f",
+      "local_non_empty_lines": 51
+    },
+    "Made_in_Abyss/Bunny Girl.txt": {
+      "drive_file_id": "1RUALLEUTC_HpGlTNjWe-jndb33DRdvyPCCbOvDGxhGw",
+      "drive_modified_time": "2026-12-29T05:02:23.878Z",
+      "drive_hash": "2daa0fadb1bb7b111ac858dfff7b0c56fdf03378fcb06df752dbfdc6cafa9e9c",
+      "drive_non_empty_lines": 57,
+      "local_hash": "2daa0fadb1bb7b111ac858dfff7b0c56fdf03378fcb06df752dbfdc6cafa9e9c",
+      "local_non_empty_lines": 57
+    },
+    "Made_in_Abyss/Into the Abyss.txt": {
+      "drive_file_id": "1rjzWLkkOWWzQwHAU8-8MqTJiwpICWxd6ys6aAVZS_Hg",
+      "drive_modified_time": "2026-12-29T05:02:22.181Z",
+      "drive_hash": "c841643a93e5d5e7e09e6236cc7c973fc380f58c35b9512d404f58b1fdf64a46",
+      "drive_non_empty_lines": 33,
+      "local_hash": "c841643a93e5d5e7e09e6236cc7c973fc380f58c35b9512d404f58b1fdf64a46",
+      "local_non_empty_lines": 33
+    },
+    "Made_in_Abyss/Fear & Hope.txt": {
+      "drive_file_id": "1jWGkX-OjWDVaJsyyR449d2eD8HFygNFxSr1sUuXdGKE",
+      "drive_modified_time": "2026-12-29T05:02:18.316Z",
+      "drive_hash": "2e214f059a8580f8f3651dffb80c2bc28546d2ee1820dff88fc6fec5ea3b22d3",
+      "drive_non_empty_lines": 55,
+      "local_hash": "2e214f059a8580f8f3651dffb80c2bc28546d2ee1820dff88fc6fec5ea3b22d3",
+      "local_non_empty_lines": 55
+    },
+    "Made_in_Abyss/Lost Boy.txt": {
+      "drive_file_id": "1r_KebYM3gQiShptd9O8JRZlVd7QD8dKk1ZXHY151PB4",
+      "drive_modified_time": "2026-12-29T05:02:14.026Z",
+      "drive_hash": "3cd8b66af25b1cba054a238f4c2fd0154b162ba225862cf2ed6bcd106bbf4026",
+      "drive_non_empty_lines": 134,
+      "local_hash": "3cd8b66af25b1cba054a238f4c2fd0154b162ba225862cf2ed6bcd106bbf4026",
+      "local_non_empty_lines": 134
+    },
+    "Made_in_Abyss/Final Layer 2.txt": {
+      "drive_file_id": "1zaumBagNJJgPWA0AfU56LeH5Md2epGTpp1Ok3hHGdNI",
+      "drive_modified_time": "2026-12-29T05:02:09.073Z",
+      "drive_hash": "c68d425feb377d686ec62ea4fa52a5932f859bf953886863d987e0f4d08a2b46",
+      "drive_non_empty_lines": 20,
+      "local_hash": "c68d425feb377d686ec62ea4fa52a5932f859bf953886863d987e0f4d08a2b46",
+      "local_non_empty_lines": 20
+    },
+    "Made_in_Abyss/Warning Signs.txt": {
+      "drive_file_id": "1lkAXyOMokvQiufcGz1-fEmAgnhhF3MuLJHDZ5TN_pk8",
+      "drive_modified_time": "2026-12-29T05:02:04.453Z",
+      "drive_hash": "5c4defa021ea38153b1ea14d6ecc77b5aeff3ac99f7128be9f59018c29ee9aa1",
+      "drive_non_empty_lines": 49,
+      "local_hash": "5c4defa021ea38153b1ea14d6ecc77b5aeff3ac99f7128be9f59018c29ee9aa1",
+      "local_non_empty_lines": 49
+    },
+    "Made_in_Abyss/Can't Go Back.txt": {
+      "drive_file_id": "1Loc7o6fZhYqoNTkAN3XTB9C8iUctXfSkatN_NDRz57E",
+      "drive_modified_time": "2026-12-29T05:02:00.241Z",
+      "drive_hash": "b5ef7c147e03d21e36bd0bbdd3e300f6e477d6e5012a11d90728a079127d6f23",
+      "drive_non_empty_lines": 58,
+      "local_hash": "b5ef7c147e03d21e36bd0bbdd3e300f6e477d6e5012a11d90728a079127d6f23",
+      "local_non_empty_lines": 58
+    },
+    "My_Hero_Academia/X.txt": {
+      "drive_file_id": "179IVuGhKvu7TVIoOxhjsseMks79nQavT9qT7aptyyts",
+      "drive_modified_time": "2026-12-29T05:03:02.581Z",
+      "drive_hash": "eb8ca845466cc3ae31c0b305d7104e9f51561b893474bbd1c8f9d914fbab788d",
+      "drive_non_empty_lines": 59,
+      "local_hash": "eb8ca845466cc3ae31c0b305d7104e9f51561b893474bbd1c8f9d914fbab788d",
+      "local_non_empty_lines": 59
+    },
+    "My_Hero_Academia/You Saved Me.txt": {
+      "drive_file_id": "11vYE6JpqtEM7LJdxOZn_DfzFQWVKud8MAxxwQ1cz_4U",
+      "drive_modified_time": "2026-12-29T05:02:57.979Z",
+      "drive_hash": "8f2e24e55b49b37e67d4cbbfe087a14b67cf143dc462c1a2d52033714317f379",
+      "drive_non_empty_lines": 51,
+      "local_hash": "8f2e24e55b49b37e67d4cbbfe087a14b67cf143dc462c1a2d52033714317f379",
+      "local_non_empty_lines": 51
+    },
+    "My_Hero_Academia/SoundCloud Social Media.txt": {
+      "drive_file_id": "1soKFgpHz5aCqxqI1AAj99P4U1jNNgciU5IGrvBKYG4U",
+      "drive_modified_time": "2026-12-29T05:02:54.717Z",
+      "drive_hash": "5c397fd453a721545392d97d471557dfe4a7136381212513f7d551145bb2246e",
+      "drive_non_empty_lines": 19,
+      "local_hash": "5c397fd453a721545392d97d471557dfe4a7136381212513f7d551145bb2246e",
+      "local_non_empty_lines": 19
+    },
+    "My_Hero_Academia/Growing Up.txt": {
+      "drive_file_id": "1XCeGW8lYE8dSAMAOwKDBGzZgL8i944l7tSBOm_7Mw90",
+      "drive_modified_time": "2026-12-29T05:02:50.112Z",
+      "drive_hash": "163d346bf61ce045c69019b00f483fa0f9ebd89d25d93f4c7aea892a3c3729f1",
+      "drive_non_empty_lines": 47,
+      "local_hash": "163d346bf61ce045c69019b00f483fa0f9ebd89d25d93f4c7aea892a3c3729f1",
+      "local_non_empty_lines": 47
+    },
+    "My_Hero_Academia/Meditate.txt": {
+      "drive_file_id": "1nPTONtww0_aqM3ICnyVBcD_CK4JKGA7cSkHoJdhI8lU",
+      "drive_modified_time": "2026-12-29T05:02:45.491Z",
+      "drive_hash": "212557973cfb443cca843122dd39d130ba7c1d1de98e1ca0ca908cdc86c95afd",
+      "drive_non_empty_lines": 59,
+      "local_hash": "212557973cfb443cca843122dd39d130ba7c1d1de98e1ca0ca908cdc86c95afd",
+      "local_non_empty_lines": 59
+    },
+    "My_Hero_Academia/Freestyles are Written.txt": {
+      "drive_file_id": "1N6427e9FC7kLl4qHuVun4rx63NPK6CfZX55EtoplUj4",
+      "drive_modified_time": "2026-12-29T05:02:41.633Z",
+      "drive_hash": "8b5381e953a4a1885da4434c7409381c59957bc68e56a92598c3a57f46203144",
+      "drive_non_empty_lines": 68,
+      "local_hash": "8b5381e953a4a1885da4434c7409381c59957bc68e56a92598c3a57f46203144",
+      "local_non_empty_lines": 68
+    },
+    "My_Hero_Academia/You Should Know.txt": {
+      "drive_file_id": "1j55tf9ELzu5m3Iu9VmYANLdH7nS3slMclxV28q1Z2zk",
+      "drive_modified_time": "2026-12-29T05:02:37.862Z",
+      "drive_hash": "b8a02883e251e4e04e1b2fb9de9b28b057bfee0d75c7aeb7daf0ee4292551e3c",
+      "drive_non_empty_lines": 66,
+      "local_hash": "b8a02883e251e4e04e1b2fb9de9b28b057bfee0d75c7aeb7daf0ee4292551e3c",
+      "local_non_empty_lines": 66
+    },
+    "Old_Classics/fuckboi.txt": {
+      "drive_file_id": "1TMmeNWENAvfzRd2laWeC41R1bt62MeuVEYqm0U_82Vk",
+      "drive_modified_time": "2026-12-29T05:03:40.364Z",
+      "drive_hash": "a8003027357b6540eea2d7533aac56d85f7fa47b974969a16f1423b5f8631932",
+      "drive_non_empty_lines": 58,
+      "local_hash": "a8003027357b6540eea2d7533aac56d85f7fa47b974969a16f1423b5f8631932",
+      "local_non_empty_lines": 58
+    },
+    "Old_Classics/V6.txt": {
+      "drive_file_id": "1YUEsaa7lq_r1JCTsU4uiCETM5B-SC0ahDGVw9xsiR4w",
+      "drive_modified_time": "2026-12-29T05:03:37.191Z",
+      "drive_hash": "1ddda1e196c8e45fae3d2d395c5b3de74f75a906869061c738684dbb208ee4d7",
+      "drive_non_empty_lines": 23,
+      "local_hash": "1ddda1e196c8e45fae3d2d395c5b3de74f75a906869061c738684dbb208ee4d7",
+      "local_non_empty_lines": 23
+    },
+    "Old_Classics/GCLM (feat. Graeme Cracker).txt": {
+      "drive_file_id": "14w6u7Hn69QufAbCimUYjv3qvLSc5onqxqEG59pkcQbs",
+      "drive_modified_time": "2026-12-29T05:03:32.833Z",
+      "drive_hash": "d9a0ffb2566ab9e48ca35005b0479bb8d33e46d70ca76bd2dadc041d9ec15ac3",
+      "drive_non_empty_lines": 36,
+      "local_hash": "d9a0ffb2566ab9e48ca35005b0479bb8d33e46d70ca76bd2dadc041d9ec15ac3",
+      "local_non_empty_lines": 36
+    },
+    "Old_Classics/Freaks (feat. Graeme Cracker).txt": {
+      "drive_file_id": "12vRVzaE42RBnpdbD6X69DRqpH9AyVRa46gT3haZJHP0",
+      "drive_modified_time": "2026-12-29T05:03:28.659Z",
+      "drive_hash": "904ac2457259334083182af36c78f84f42c6f9303357436a2d76f0608c65b6d5",
+      "drive_non_empty_lines": 37,
+      "local_hash": "904ac2457259334083182af36c78f84f42c6f9303357436a2d76f0608c65b6d5",
+      "local_non_empty_lines": 37
+    },
+    "Old_Classics/SMASH.txt": {
+      "drive_file_id": "1wzzYFafPQXZxHAa3C554W4nBqLwlETY21d-qLHUiEwc",
+      "drive_modified_time": "2026-12-29T05:03:23.886Z",
+      "drive_hash": "9d03338a2a10a2b9929093ab0992b8053e4bc3c365cf89841990ddf4e58cb514",
+      "drive_non_empty_lines": 54,
+      "local_hash": "9d03338a2a10a2b9929093ab0992b8053e4bc3c365cf89841990ddf4e58cb514",
+      "local_non_empty_lines": 54
+    },
+    "Old_Classics/Picture Me Trolling.txt": {
+      "drive_file_id": "1QzeXtw7LX80PBdrKEv5UM3rmJVIfLrjp26NVfr04Sl4",
+      "drive_modified_time": "2026-12-29T05:03:19.320Z",
+      "drive_hash": "8c715f4cdf6749e523f19e274924194da122b4980adb2dd68b01f69b3f05d1c9",
+      "drive_non_empty_lines": 29,
+      "local_hash": "8c715f4cdf6749e523f19e274924194da122b4980adb2dd68b01f69b3f05d1c9",
+      "local_non_empty_lines": 29
+    },
+    "Old_Classics/Happens.txt": {
+      "drive_file_id": "1kfoA6LPo_BGZL1H798jNYK5nJN6TMAGQaHLAQs4x83s",
+      "drive_modified_time": "2026-12-29T05:03:16.735Z",
+      "drive_hash": "d94710a662031681eecfd9a41437b73b1be1d1d712b1eac03cad411387166734",
+      "drive_non_empty_lines": 51,
+      "local_hash": "d94710a662031681eecfd9a41437b73b1be1d1d712b1eac03cad411387166734",
+      "local_non_empty_lines": 51
+    },
+    "Old_Classics/fuckboi 2.txt": {
+      "drive_file_id": "1ueyDYgaZo3tpx2LVSvHUvAtws74AvJovU3Cg6SvtXf8",
+      "drive_modified_time": "2026-12-29T05:03:12.343Z",
+      "drive_hash": "a38aabeb100a60eceef848cf78324656271271aa23e79c4c524d9da31051c143",
+      "drive_non_empty_lines": 58,
+      "local_hash": "a38aabeb100a60eceef848cf78324656271271aa23e79c4c524d9da31051c143",
+      "local_non_empty_lines": 58
+    },
+    "Old_Classics/BEAST BOY.txt": {
+      "drive_file_id": "1wCjF2wDPDUf3aNOtLxFU_i3Ht8RdkHlbWF-w9TUoJqo",
+      "drive_modified_time": "2026-12-29T05:03:07.948Z",
+      "drive_hash": "1ab5d5aac98c2ce14dbc5f34831e33862652fd74659ed31d3a0ef0726218aec7",
+      "drive_non_empty_lines": 64,
+      "local_hash": "1ab5d5aac98c2ce14dbc5f34831e33862652fd74659ed31d3a0ef0726218aec7",
+      "local_non_empty_lines": 64
+    },
+    "Seven_Deadly_Sins/Sloth.txt": {
+      "drive_file_id": "1D4lsMBL66OJtyTFC-2yoVHLguLZMcUTiOPKvBpzkPLg",
+      "drive_modified_time": "2026-12-29T05:04:21.798Z",
+      "drive_hash": "99a79aa5105a1896ef7d521ba86e27e1d3428f6ee48b503c269d257507f91deb",
+      "drive_non_empty_lines": 65,
+      "local_hash": "99a79aa5105a1896ef7d521ba86e27e1d3428f6ee48b503c269d257507f91deb",
+      "local_non_empty_lines": 65
+    },
+    "Seven_Deadly_Sins/Wrath.txt": {
+      "drive_file_id": "1JF0OcZMCvPtgpS9n_xuX0j9jELwDZcWryVLG9WjzRVM",
+      "drive_modified_time": "2026-12-29T05:04:14.169Z",
+      "drive_hash": "87af61b0b2013803e5aa65759dce44aaaa32061d0be812728a487b9cb551d7bd",
+      "drive_non_empty_lines": 107,
+      "local_hash": "87af61b0b2013803e5aa65759dce44aaaa32061d0be812728a487b9cb551d7bd",
+      "local_non_empty_lines": 107
+    },
+    "Seven_Deadly_Sins/Lust.txt": {
+      "drive_file_id": "1YUVhmGPIndMdodlMtmlzqB1Y3dUZAfWgfMm969FmXfw",
+      "drive_modified_time": "2026-12-29T05:04:10.166Z",
+      "drive_hash": "f42838ebd485a2ff20771efe3b300dda50a16be8262a4960c0889f428aacfb62",
+      "drive_non_empty_lines": 84,
+      "local_hash": "f42838ebd485a2ff20771efe3b300dda50a16be8262a4960c0889f428aacfb62",
+      "local_non_empty_lines": 84
+    },
+    "Seven_Deadly_Sins/Gluttony.txt": {
+      "drive_file_id": "1GXrOo-R7K-N_VquVClyAzowB8S_1v6t-EkukKtqz2MU",
+      "drive_modified_time": "2026-12-29T05:04:06.010Z",
+      "drive_hash": "a610cc6bc8b555a4fc39048ed3af4fea24e02c1d72aff95e62a145353491e02c",
+      "drive_non_empty_lines": 51,
+      "local_hash": "a610cc6bc8b555a4fc39048ed3af4fea24e02c1d72aff95e62a145353491e02c",
+      "local_non_empty_lines": 51
+    },
+    "Seven_Deadly_Sins/Nanatsu no Taizai.txt": {
+      "drive_file_id": "1WR1J5ZurUsigslDEZFublkpDuJd0nGbpcD_JqDhjMyM",
+      "drive_modified_time": "2026-12-29T05:04:01.225Z",
+      "drive_hash": "0f6fc96cc541ffa787433cd4ac837477e09e7c52a8f39afb1f101b864482b37b",
+      "drive_non_empty_lines": 18,
+      "local_hash": "0f6fc96cc541ffa787433cd4ac837477e09e7c52a8f39afb1f101b864482b37b",
+      "local_non_empty_lines": 18
+    },
+    "Seven_Deadly_Sins/Greed.txt": {
+      "drive_file_id": "1HVsKj-fB96eu3KtNioPl35vNj6ZjUTp_GBP1IMM22vw",
+      "drive_modified_time": "2026-12-29T05:03:58.157Z",
+      "drive_hash": "803a9ff74c1512d6bb1d4ca9456b7aa6607655e5a753bb35e5deb233c0b840e3",
+      "drive_non_empty_lines": 184,
+      "local_hash": "803a9ff74c1512d6bb1d4ca9456b7aa6607655e5a753bb35e5deb233c0b840e3",
+      "local_non_empty_lines": 184
+    },
+    "Seven_Deadly_Sins/Pride.txt": {
+      "drive_file_id": "1EfRriaIBN_kRHlE9rdUt6rpkGGQSY1o83X5sTijlZsY",
+      "drive_modified_time": "2026-12-29T05:03:53.504Z",
+      "drive_hash": "556726a40789ed8341f82695c5c448827a71a9ada00e692dda30f4dd945c9cfc",
+      "drive_non_empty_lines": 93,
+      "local_hash": "556726a40789ed8341f82695c5c448827a71a9ada00e692dda30f4dd945c9cfc",
+      "local_non_empty_lines": 93
+    },
+    "Seven_Deadly_Sins/Envy.txt": {
+      "drive_file_id": "1_q69drL0uS2N72f0Cv3eXH2HqHOK5-jgOvswF7MWCSo",
+      "drive_modified_time": "2026-12-29T05:03:45.657Z",
+      "drive_hash": "c64e570409c5a55893b70e5b42f0f8fc37dc98ee770a1044b27c2356b1349249",
+      "drive_non_empty_lines": 98,
+      "local_hash": "c64e570409c5a55893b70e5b42f0f8fc37dc98ee770a1044b27c2356b1349249",
+      "local_non_empty_lines": 98
+    },
+    "Seven_Deadly_Sins2_v1/Greed_V1.txt": {
+      "drive_file_id": "1s-ujareu_OWmADunNk4Hxmry4RDtlbcL1xYo7OuTwSk",
+      "drive_modified_time": "2026-12-29T05:04:34.760Z",
+      "drive_hash": "c553ee5b40e03293f6a02a027d372099077d8a8d2cab29b74c95aaee236bf63f",
+      "drive_non_empty_lines": 65,
+      "local_hash": "c553ee5b40e03293f6a02a027d372099077d8a8d2cab29b74c95aaee236bf63f",
+      "local_non_empty_lines": 65
+    },
+    "Seven_Deadly_Sins2_v1/Gluttony_V1.txt": {
+      "drive_file_id": "1a8aNJfLGi7ByFIFH2NEuSX2RYSWZS1rbJpa3H2vIqgs",
+      "drive_modified_time": "2026-12-29T05:04:31.540Z",
+      "drive_hash": "dcacd39590542fcd6d9f4413042478f54650646a2be796d287fbb6a8ddd1939c",
+      "drive_non_empty_lines": 65,
+      "local_hash": "dcacd39590542fcd6d9f4413042478f54650646a2be796d287fbb6a8ddd1939c",
+      "local_non_empty_lines": 65
+    },
+    "Seven_Deadly_Sins2_v1/Envy_V1.txt": {
+      "drive_file_id": "1FW9y_gVihrVd9S-q31YyrANMKWyBUNTm-B8ONGOoUjo",
+      "drive_modified_time": "2026-12-29T05:04:27.488Z",
+      "drive_hash": "60672ed19b5c63f474c7db1c09bb9c16ac3434f02af729e2af2e8832081e64d6",
+      "drive_non_empty_lines": 23,
+      "local_hash": "60672ed19b5c63f474c7db1c09bb9c16ac3434f02af729e2af2e8832081e64d6",
+      "local_non_empty_lines": 23
+    },
+    "Trafalgar/Distancing Myself.txt": {
+      "drive_file_id": "1I79ZrIIMY7opfzyh4OpbK47SMeG_gBAiSdEJsadzkSA",
+      "drive_modified_time": "2026-07-10T02:15:41.933Z",
+      "drive_hash": "c43950530cf73f1119cce302f79fb21bcb5e6a6eaf62c3795d0bd8fd9cf88974",
+      "drive_non_empty_lines": 55,
+      "local_hash": "c43950530cf73f1119cce302f79fb21bcb5e6a6eaf62c3795d0bd8fd9cf88974",
+      "local_non_empty_lines": 55
+    },
+    "Trafalgar/Data Freestyle.txt": {
+      "drive_file_id": "1NoQBS89EEnKhlu02jhrhQScu3MJjjX73S7nqsnuKoPw",
+      "drive_modified_time": "2026-06-02T16:20:42.891Z",
+      "drive_hash": "9cd4bee40ff4936043c4dd431d17ca1fe05ba662c1f490eff898aca6d33cd2ee",
+      "drive_non_empty_lines": 34,
+      "local_hash": "9cd4bee40ff4936043c4dd431d17ca1fe05ba662c1f490eff898aca6d33cd2ee",
+      "local_non_empty_lines": 34
+    },
+    "Trafalgar/Wise_Ones.txt": {
+      "drive_file_id": "1I686F4mE4l2UA7MVBSycuRueVJmLw8g4hDGVjKYRcFM",
+      "drive_modified_time": "2026-05-30T12:42:38.932Z",
+      "drive_hash": "c4b0a570865ce748d2204e7a42f31ea11c86796f53fd862e989a5db4cc00f15e",
+      "drive_non_empty_lines": 66,
+      "local_hash": "c4b0a570865ce748d2204e7a42f31ea11c86796f53fd862e989a5db4cc00f15e",
+      "local_non_empty_lines": 66
+    },
+    "Trafalgar/Phoenix.txt": {
+      "drive_file_id": "1t9w_zBC3u4rsrilretI6DNDyQPPEjyjww3YnPZtSR1g",
+      "drive_modified_time": "2026-05-30T12:41:16.653Z",
+      "drive_hash": "501c3d7c4b758b9a63381993d0d7637a486b1ab5d958c86b86cebaaee2ef0e8f",
+      "drive_non_empty_lines": 59,
+      "local_hash": "501c3d7c4b758b9a63381993d0d7637a486b1ab5d958c86b86cebaaee2ef0e8f",
+      "local_non_empty_lines": 59
+    },
+    "Trafalgar/2526_(pt.1).txt": {
+      "drive_file_id": "1KUziHoBMG3M-O8YeoKNyY-c-QuX9a8OzJ1i7CWKU_lI",
+      "drive_modified_time": "2026-05-30T12:39:43.461Z",
+      "drive_hash": "7c291a83b8c2cc32bf91eb6ff57d1a1f75f261eba1ac02be5fb2b2f8bd6e8e17",
+      "drive_non_empty_lines": 53,
+      "local_hash": "7c291a83b8c2cc32bf91eb6ff57d1a1f75f261eba1ac02be5fb2b2f8bd6e8e17",
+      "local_non_empty_lines": 53
+    },
+    "Trafalgar/Finish My Sentance.txt": {
+      "drive_file_id": "1xn8NONGPMzzBiVkFIMa3Ils4_WXzrnDnvMQDUXGSIdk",
+      "drive_modified_time": "2026-05-25T15:01:49.768Z",
+      "drive_hash": "b8a3a3379415c20d2a8f9eff3b7d3b9c38bfa2b7ae322ea3bfea852aa12acca9",
+      "drive_non_empty_lines": 121,
+      "local_hash": "b8a3a3379415c20d2a8f9eff3b7d3b9c38bfa2b7ae322ea3bfea852aa12acca9",
+      "local_non_empty_lines": 121
+    },
+    "Vagabond/Integrating_Entropy.txt": {
+      "drive_file_id": "1KhWOY4OlvukO1xUnXbgycnKm2JEESjcPCYPfPIBFdBE",
+      "drive_modified_time": "2026-12-25T18:26:53.051Z",
+      "drive_hash": "13dacc4aaf27e1119a54e97683303a9272a4a60aca2abd4f87ef3249b3ad5617",
+      "drive_non_empty_lines": 57,
+      "local_hash": "13dacc4aaf27e1119a54e97683303a9272a4a60aca2abd4f87ef3249b3ad5617",
+      "local_non_empty_lines": 57
+    },
+    "Vagabond/Faith.txt": {
+      "drive_file_id": "1whOMwWl_l50miPfG9CpRI-0oN4nb7fy1nSr1Ci3MoQU",
+      "drive_modified_time": "2026-12-25T14:30:17.373Z",
+      "drive_hash": "8d7fdd10c077603d850abb27147dab1334c9b7d695bece9546b03f5a89853fdb",
+      "drive_non_empty_lines": 102,
+      "local_hash": "8d7fdd10c077603d850abb27147dab1334c9b7d695bece9546b03f5a89853fdb",
+      "local_non_empty_lines": 102
+    },
+    "Vagabond/Burnout (Interlude).txt": {
+      "drive_file_id": "1NgjAlyoSnWiqOVKTgHcAtZCq-oMco3DiYQRmXfOuAa4",
+      "drive_modified_time": "2026-12-20T20:06:17.414Z",
+      "drive_hash": "0557f912380177593d983860b7d62d86524f4d833fe76c258139dac1f07eeb4f",
+      "drive_non_empty_lines": 26,
+      "local_hash": "0557f912380177593d983860b7d62d86524f4d833fe76c258139dac1f07eeb4f",
+      "local_non_empty_lines": 26
+    },
+    "Vagabond/4Life.txt": {
+      "drive_file_id": "1UfoWXhOucwa9ax4JC3FJip0mKx2Twf_DQtu9C_CYBJM",
+      "drive_modified_time": "2026-12-20T20:02:56.597Z",
+      "drive_hash": "5bf1285c4a77b22bc612944c7a4b69b7291f981f4df5122b13531c862488c7fa",
+      "drive_non_empty_lines": 55,
+      "local_hash": "5bf1285c4a77b22bc612944c7a4b69b7291f981f4df5122b13531c862488c7fa",
+      "local_non_empty_lines": 55
+    },
+    "Vagabond/Freedom.txt": {
+      "drive_file_id": "1ylz9mV8FrFRDYRV1HEAy9C_tBYjjtw_yXLToxTqnNyQ",
+      "drive_modified_time": "2026-12-19T15:51:25.589Z",
+      "drive_hash": "edb3966866cbffa01987283c6f092dc79b4416168157ce4d2defca2ab219a638",
+      "drive_non_empty_lines": 42,
+      "local_hash": "edb3966866cbffa01987283c6f092dc79b4416168157ce4d2defca2ab219a638",
+      "local_non_empty_lines": 42
+    },
+    "Vagabond/All of the Losers.txt": {
+      "drive_file_id": "1ezNZ7EAJ7l7AS4Xwqp26dTVFBHbnf8fGQt6Ij8WFQ8c",
+      "drive_modified_time": "2026-12-14T10:00:17.340Z",
+      "drive_hash": "3cacee6e1c88d4eae6ff97a9585836195112965ccae833627cfc1188a408e2f3",
+      "drive_non_empty_lines": 29,
+      "local_hash": "3cacee6e1c88d4eae6ff97a9585836195112965ccae833627cfc1188a408e2f3",
+      "local_non_empty_lines": 29
+    },
+    "Vagabond/Lost_my_Mind.txt": {
+      "drive_file_id": "1W_kEeLO3rnziBe8cb5oVFsDbD7NUKZCQuKFBzAz2G8M",
+      "drive_modified_time": "2026-12-14T09:59:12.671Z",
+      "drive_hash": "7082bc00d58dc91c43c9912ce73f3fb883bd215e0cfce16fbe2582c739e6c56f",
+      "drive_non_empty_lines": 79,
+      "local_hash": "7082bc00d58dc91c43c9912ce73f3fb883bd215e0cfce16fbe2582c739e6c56f",
+      "local_non_empty_lines": 79
+    },
+    "Vagabond/Synced_Up.txt": {
+      "drive_file_id": "1n7bv1p-h4EOt9SRGdvbztUDjXrnFrobWzKe68VXezMA",
+      "drive_modified_time": "2026-12-09T22:35:45.424Z",
+      "drive_hash": "dad2417d7f157be596831405d08392131e52231b38395e052f3e592cc871fcc2",
+      "drive_non_empty_lines": 53,
+      "local_hash": "dad2417d7f157be596831405d08392131e52231b38395e052f3e592cc871fcc2",
+      "local_non_empty_lines": 53
+    },
+    "Vagabond/Lonely.txt": {
+      "drive_file_id": "13asZAwYMaxmA6MzqahTwMVyyR_-MAcjwJhPXkmGP6Vw",
+      "drive_modified_time": "2026-11-30T21:21:11.330Z",
+      "drive_hash": "9532dca9fa76001a68841a1105efc5f4277fd32a4fb04c63390947b01a17aeff",
+      "drive_non_empty_lines": 57,
+      "local_hash": "9532dca9fa76001a68841a1105efc5f4277fd32a4fb04c63390947b01a17aeff",
+      "local_non_empty_lines": 57
+    },
+    "Vagabond/Dashboard.txt": {
+      "drive_file_id": "1_s1atvMUuAK0EoXhrerupzRE_6KLCzWpV5bwXfC3Vzs",
+      "drive_modified_time": "2026-11-29T14:00:00.765Z",
+      "drive_hash": "a30d9416ef35b36c60748662402db065cea795f7eb5a3c1521863b87fe046a8e",
+      "drive_non_empty_lines": 79,
+      "local_hash": "a30d9416ef35b36c60748662402db065cea795f7eb5a3c1521863b87fe046a8e",
+      "local_non_empty_lines": 79
+    },
+    "Vagabond/Alien.txt": {
+      "drive_file_id": "1B3k19jXJ4xeW49_zJEdfow3VTAjmjwCHBBeohDAgaBA",
+      "drive_modified_time": "2026-11-21T15:44:24.550Z",
+      "drive_hash": "72ecdc68abcd4494ba3708ac2d8035728fcdbfd3ace70117accc339f7088d2a3",
+      "drive_non_empty_lines": 51,
+      "local_hash": "72ecdc68abcd4494ba3708ac2d8035728fcdbfd3ace70117accc339f7088d2a3",
+      "local_non_empty_lines": 51
+    },
+    "Vagabond/Karma.txt": {
+      "drive_file_id": "1AgbDVouPD-3GeLt1ynOi1is3LQLz0gJeGfidy-cyo0U",
+      "drive_modified_time": "2026-11-17T15:28:56.672Z",
+      "drive_hash": "877053dcf9694971dc76c79bc803251afc098fe8986b58f959298a7c07cb1a69",
+      "drive_non_empty_lines": 81,
+      "local_hash": "877053dcf9694971dc76c79bc803251afc098fe8986b58f959298a7c07cb1a69",
+      "local_non_empty_lines": 81
+    },
+    "Vagabond/Halt.txt": {
+      "drive_file_id": "1ETCDPm9TZ6UZHOxk42fS-7MauP-nRKJqhLnIm_f3xSY",
+      "drive_modified_time": "2026-11-14T20:44:24.297Z",
+      "drive_hash": "7cf36e813bf36215140c01d31cc735cf161959ae13995530c17a5b944081d892",
+      "drive_non_empty_lines": 83,
+      "local_hash": "7cf36e813bf36215140c01d31cc735cf161959ae13995530c17a5b944081d892",
+      "local_non_empty_lines": 83
+    },
+    "Vagabond/Say_Some_Shit.txt": {
+      "drive_file_id": "1G6dVvgO0lX7CgbbrQvPZH3-OjZUVuWwfduL5vXcoCf8",
+      "drive_modified_time": "2026-11-14T10:20:59.210Z",
+      "drive_hash": "fc82051b301e732a98bfdd6501084a183d7b6871efe163ca340a704157be6603",
+      "drive_non_empty_lines": 53,
+      "local_hash": "fc82051b301e732a98bfdd6501084a183d7b6871efe163ca340a704157be6603",
+      "local_non_empty_lines": 53
+    },
+    "Vagabond/Type Shit.txt": {
+      "drive_file_id": "1IcSvvnmIkO8GNnwW6GRYzHEZl2SQgJrg9FQLJdJwoEY",
+      "drive_modified_time": "2026-11-14T10:16:32.072Z",
+      "drive_hash": "e1bca20e7a01ae869e9233b91196934c15203d8a29ae1fbcb4be272c5375b472",
+      "drive_non_empty_lines": 52,
+      "local_hash": "e1bca20e7a01ae869e9233b91196934c15203d8a29ae1fbcb4be272c5375b472",
+      "local_non_empty_lines": 52
+    },
+    "Vagabond/Liminal.txt": {
+      "drive_file_id": "1JEbS9CBtRqx27xMjwzCBJvA2LQCl_n7U--acoN6w2mM",
+      "drive_modified_time": "2026-11-14T09:59:06.683Z",
+      "drive_hash": "1b305f09e8c80455e5d5ca8bbfdeb715166fe2f1e13d4832a8faefd47937b2a6",
+      "drive_non_empty_lines": 85,
+      "local_hash": "1b305f09e8c80455e5d5ca8bbfdeb715166fe2f1e13d4832a8faefd47937b2a6",
+      "local_non_empty_lines": 85
+    },
+    "Vagabond/Sparkly.txt": {
+      "drive_file_id": "1cbhORG5JYpPKonUNJgxTmVKLsyB0DEPeqw9ba8JMwQc",
+      "drive_modified_time": "2026-11-14T09:57:59.503Z",
+      "drive_hash": "ba11d14608468334a5da4b52f1e9065ee2ff96865149f364fa3755793ab45a1f",
+      "drive_non_empty_lines": 21,
+      "local_hash": "ba11d14608468334a5da4b52f1e9065ee2ff96865149f364fa3755793ab45a1f",
+      "local_non_empty_lines": 21
+    },
+    "Vagabond/Target.txt": {
+      "drive_file_id": "14UAGhGo9taUwM_ql1llO8nedUO9CrcBedreOkGF5-OQ",
+      "drive_modified_time": "2026-11-14T09:57:54.599Z",
+      "drive_hash": "6fb65087c62d6b6c591accac02fea24c5fc6ea499d27599fba03f25c58c941f9",
+      "drive_non_empty_lines": 73,
+      "local_hash": "6fb65087c62d6b6c591accac02fea24c5fc6ea499d27599fba03f25c58c941f9",
+      "local_non_empty_lines": 73
+    },
+    "Vagabond/Preference.txt": {
+      "drive_file_id": "1JuxEKurO2anAcXsQvtM579N0G6Bc6m2t1P3oAvtXwxg",
+      "drive_modified_time": "2026-10-30T20:30:42.444Z",
+      "drive_hash": "faa7f11ba8dd2f7b8c8b7d8192e710a15b9e4994cc4821d5352ab66276608cdf",
+      "drive_non_empty_lines": 49,
+      "local_hash": "faa7f11ba8dd2f7b8c8b7d8192e710a15b9e4994cc4821d5352ab66276608cdf",
+      "local_non_empty_lines": 49
+    },
+    "Vagabond/Void.txt": {
+      "drive_file_id": "13y3tirf9-bHWyPGPrQpAXZxvGJPquflCyQgD6-nCBj8",
+      "drive_modified_time": "2026-10-27T20:56:22.663Z",
+      "drive_hash": "a9a996d057c49467c4f123c9eb2b902fba12d41fd60684f488c36d7c6c4c46b8",
+      "drive_non_empty_lines": 37,
+      "local_hash": "a9a996d057c49467c4f123c9eb2b902fba12d41fd60684f488c36d7c6c4c46b8",
+      "local_non_empty_lines": 37
+    },
+    "Vagabond/Website.txt": {
+      "drive_file_id": "1Yvs6JmNp0fFILMqMMdRcCzNxz0Lo1kIYYVYqoopignA",
+      "drive_modified_time": "2026-10-27T20:50:58.756Z",
+      "drive_hash": "b5b90eae6817edc80f254866d11bfd062f8a41d943ebe135f72fd49ba9540584",
+      "drive_non_empty_lines": 48,
+      "local_hash": "b5b90eae6817edc80f254866d11bfd062f8a41d943ebe135f72fd49ba9540584",
+      "local_non_empty_lines": 48
+    },
+    "Vagabond/Record.txt": {
+      "drive_file_id": "1DaCMSHkpw_NYhKNzT4EphSLcGRhMVtcHLQl0KeDU2f8",
+      "drive_modified_time": "2026-08-28T20:21:22.925Z",
+      "drive_hash": "a42f77ee074981d6b8e12f25f4b1b64ccaa3f8639d8ef3321f117ce80d2a9f0d",
+      "drive_non_empty_lines": 16,
+      "local_hash": "a42f77ee074981d6b8e12f25f4b1b64ccaa3f8639d8ef3321f117ce80d2a9f0d",
+      "local_non_empty_lines": 16
+    },
+    "Vagabond/Clutter.txt": {
+      "drive_file_id": "1Te7Fkdk96-GkZ9DdpxRgrWj1F3eESdIJ8ZhzN98VFKg",
+      "drive_modified_time": "2026-08-17T03:06:34.511Z",
+      "drive_hash": "d7befdcf1d3be5529e28132939e8efd835dbf1469bca0f02ed2a8e8789835f38",
+      "drive_non_empty_lines": 58,
+      "local_hash": "d7befdcf1d3be5529e28132939e8efd835dbf1469bca0f02ed2a8e8789835f38",
+      "local_non_empty_lines": 58
+    },
+    "Vagabond/Unconscious.txt": {
+      "drive_file_id": "1Wb4gbu1NbHS-p6BvIbG5SGW4-x8afB4_Fkt5eoWoGik",
+      "drive_modified_time": "2026-06-29T00:20:02.112Z",
+      "drive_hash": "fc0686f38a6b10b05bf46a89fe6623ce0a5830e696c1b4c2ca3d3b48c4abaff3",
+      "drive_non_empty_lines": 57,
+      "local_hash": "fc0686f38a6b10b05bf46a89fe6623ce0a5830e696c1b4c2ca3d3b48c4abaff3",
+      "local_non_empty_lines": 57
+    },
+    "Vagabond/Dragonfruit.txt": {
+      "drive_file_id": "1UoijmsyXt8OIk5Jyrml0sjeQ1OJk7ccO9GDiqRB2Hvo",
+      "drive_modified_time": "2026-06-29T00:13:42.603Z",
+      "drive_hash": "8ed30eca5bed15cefdcb56bcce02ba5de04a7b2b6f1af5b162c929fbfcec5a02",
+      "drive_non_empty_lines": 81,
+      "local_hash": "8ed30eca5bed15cefdcb56bcce02ba5de04a7b2b6f1af5b162c929fbfcec5a02",
+      "local_non_empty_lines": 81
+    },
+    "Vagabond/Obsession.txt": {
+      "drive_file_id": "1jM2Jy-AqnrVJMXcx1eJ8BrGO0fV6ZNbMn6JMw2_kyME",
+      "drive_modified_time": "2026-06-26T14:14:06.202Z",
+      "drive_hash": "4de91f47ff969150e1c0b2343c690d824f87be1ac88c9d49a26755026448f483",
+      "drive_non_empty_lines": 57,
+      "local_hash": "4de91f47ff969150e1c0b2343c690d824f87be1ac88c9d49a26755026448f483",
+      "local_non_empty_lines": 57
+    }
+  },
+  "audio_files": {
+    "Homewood/week_8_freestyle.mp3": {
+      "drive_file_id": "1-1Pa7mJVYCdeFGDwtqcSalMMEDAdcPhZ",
+      "drive_modified_time": "2026-10-25T12:11:20.039Z",
+      "size": "2337364",
+      "md5": "fac23fd720c25b79d193f9654b5e03e1",
+      "last_synced_at": "2026-12-29T05:04:24.862886+00:00"
+    },
+    "Homewood/last_day_freestyle.mp3": {
+      "drive_file_id": "1aj_e0e402bMQT_jk4H87zZKzqfcxxw8B",
+      "drive_modified_time": "2026-10-25T12:11:19.930Z",
+      "size": "3687164",
+      "md5": "33e9b33349004b75292c6b6ca7221dde",
+      "last_synced_at": "2026-12-29T05:04:25.611341+00:00"
+    },
+    "Homewood/outside pt1.mp3": {
+      "drive_file_id": "1T_MUEonhwjvDvjTPmdma1KBqipp6MvZQ",
+      "drive_modified_time": "2026-10-25T12:11:19.824Z",
+      "size": "2827630",
+      "md5": "d9207bc7d98b5ad82b9cb2cc78041d27",
+      "last_synced_at": "2026-12-29T05:04:26.755411+00:00"
+    },
+    "Homewood/200_Clicks.wav": {
+      "drive_file_id": "1rH7X93AjZjm75o72_0HnuefXlaBXgAj3",
+      "drive_modified_time": "2026-10-25T12:11:19.713Z",
+      "size": "2889665",
+      "md5": "4d88f68584c1d0a2f47b7c2c30a742fb",
+      "last_synced_at": "2026-12-29T05:04:28.147048+00:00"
+    },
+    "Homewood/gimp_simp_cucks.wav": {
+      "drive_file_id": "12H8q8VQuPbY9YIIHLLr7oDZ_wzMZBRfG",
+      "drive_modified_time": "2026-10-25T12:11:19.624Z",
+      "size": "26171412",
+      "md5": "296df773e3d1ead22cf1c598d3012ae4",
+      "last_synced_at": "2026-12-29T05:04:29.231655+00:00"
+    },
+    "Homewood/intro_to_homewood.wav": {
+      "drive_file_id": "1Cb5xsAK9NLqHMF4wIZg7GOiJNHlvXj93",
+      "drive_modified_time": "2026-10-25T12:11:19.404Z",
+      "size": "2401197",
+      "md5": "b9285ca794fa8d5652c1ec19b394be6b",
+      "last_synced_at": "2026-12-29T05:04:30.262093+00:00"
+    },
+    "Homewood/Satisfaction.wav": {
+      "drive_file_id": "1ODXCrrHrC9hIQHOC_hF7CxazQhT7aLXt",
+      "drive_modified_time": "2026-10-25T12:11:19.270Z",
+      "size": "2548402",
+      "md5": "41032bd51a0b2e287991c49cc2315dfd",
+      "last_synced_at": "2026-12-29T05:04:31.442754+00:00"
+    }
+  },
+  "last_sync": "2026-12-29T05:05:20.473871+00:00"
+}
